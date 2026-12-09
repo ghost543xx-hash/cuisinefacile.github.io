@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les recettes de cuisine</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fffaf3;
+      color: #333;
+    }
+
+    header {
+      background: #315b45;
+      color: white;
+      padding: 25px 8%;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin: 0 0 10px;
+    }
+
+    nav {
+      background: #244735;
+      padding: 14px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 55px 20px;
+      background: #f1e4d1;
+    }
+
+    .hero h2 {
+      font-size: 30px;
+    }
+
+    .hero p {
+      font-size: 17px;
+    }
+
+    .search {
+      width: 90%;
+      max-width: 450px;
+      padding: 13px;
+      border: 1px solid #ccc;
+      border-radius: 25px;
+      font-size: 16px;
+      margin-top: 15px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 35px 20px;
+    }
+
+    .recipes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .recipe {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px #00000012;
+    }
+
+    .recipe img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .recipe-content {
+      padding: 18px;
+    }
+
+    .recipe h3 {
+      margin-top: 0;
+    }
+
+    .recipe button {
+      background: #315b45;
+      color: white;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .recipe button:hover {
+      background: #244735;
+    }
+
+    #details {
+      display: none;
+      background: white;
+      padding: 25px;
+      margin-top: 30px;
+      border-radius: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #315b45;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍽️ Les recettes de cuisine</h1>
+  <p>Des idées gourmandes pour tous les jours</p>
+</header>
+
+<nav>
+  <a href="#">Accueil</a>
+  <a href="#recettes">Recettes</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+  <h2>Bienvenue dans ma cuisine !</h2>
+  <p>Découvre de délicieuses recettes faciles à préparer.</p>
+
+  <input
+    class="search"
+    id="search"
+    type="text"
+    placeholder="Rechercher une recette..."
+    oninput="searchRecipes()"
+  >
+</section>
+
+<main>
+  <h2 id="recettes">Nos recettes</h2>
+
+  <div class="recipes" id="recipeList">
+
+    <article class="recipe" data-name="pâtes carbonara">
+      <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=700"
+           alt="Pâtes">
+      <div class="recipe-content">
+        <h3>Pâtes carbonara</h3>
+        <p>Un délicieux plat de pâtes.</p>
+        <p>⏱️ 25 minutes</p>
+        <button onclick="showRecipe(0)">Voir la recette</button>
+      </div>
+    </article>
+
+    <article class="recipe" data-name="pizza maison">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700"
+           alt="Pizza maison">
+      <div class="recipe-content">
+        <h3>Pizza maison</h3>
+        <p>Une pizza croustillante et savoureuse.</p>
+        <p>⏱️ 40 minutes</p>
+        <button onclick="showRecipe(1)">Voir la recette</button>
+      </div>
+    </article>
+
+    <article class="recipe" data-name="pancakes">
+      <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=700"
+           alt="Pancakes">
+      <div class="recipe-content">
+        <h3>Pancakes</h3>
+        <p>Parfaits pour le petit-déjeuner.</p>
+        <p>⏱️ 15 minutes</p>
+        <button onclick="showRecipe(2)">Voir la recette</button>
+      </div>
+    </article>
+
+  </div>
+
+  <section id="details">
+    <h2 id="recipeTitle"></h2>
+    <h3>Ingrédients</h3>
+    <ul id="ingredients"></ul>
+    <h3>Préparation</h3>
+    <p id="preparation"></p>
+    <button onclick="closeRecipe()">Fermer</button>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <p>© 2026 - Les recettes de cuisine</p>
+  <p>Fait avec passion ❤️</p>
+</footer>
+
+<script>
+const recipes = [
+  {
+    title: "Pâtes carbonara",
+    ingredients: [
+      "300 g de pâtes",
+      "100 g de lardons",
+      "2 œufs",
+      "40 g de parmesan",
+      "Poivre"
+    ],
+    preparation:
+      "Fais cuire les pâtes. Fais revenir les lardons. Mélange les œufs avec le parmesan et le poivre. Hors du feu, mélange les pâtes avec la préparation et les lardons."
+  },
+  {
+    title: "Pizza maison",
+    ingredients: [
+      "1 pâte à pizza",
+      "Sauce tomate",
+      "Mozzarella",
+      "Champignons",
+      "Origan"
+    ],
+    preparation:
+      "Étale la sauce tomate sur la pâte. Ajoute la mozzarella et les champignons. Fais cuire au four en suivant les indications de la pâte."
+  },
+  {
+    title: "Pancakes",
+    ingredients: [
+      "150 g de farine",
+      "1 œuf",
+      "200 ml de lait",
+      "1 cuillère de sucre",
+      "1 cuillère de levure"
+    ],
+    preparation:
+      "Mélange les ingrédients dans un saladier. Verse de petites portions dans une poêle chaude et fais cuire chaque pancake des deux côtés."
+  }
+];
+
+function showRecipe(index) {
+  const recipe = recipes[index];
+
+  document.getElementById("recipeTitle").textContent =
+    recipe.title;
+
+  document.getElementById("ingredients").innerHTML =
+    recipe.ingredients.map(item => `<li>${item}</li>`).join("");
+
+  document.getElementById("preparation").textContent =
+    recipe.preparation;
+
+  document.getElementById("details").style.display = "block";
+
+  document.getElementById("details").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function closeRecipe() {
+  document.getElementById("details").style.display = "none";
+}
+
+function searchRecipes() {
+  const search = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".recipe").forEach(recipe => {
+    recipe.style.display =
+      recipe.dataset.name.includes(search) ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
